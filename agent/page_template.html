@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which of 100 apps can an AI agent plug into?</title>
+<meta name="description" content="60 of 100 apps can become agent tools today. For most of the rest the hurdle is access. Pick any app and see its sources.">
+<meta property="og:title" content="COMPOSIO: which of 100 apps can an AI agent plug into?">
+<meta property="og:description" content="60 work today. For most of the rest, the hurdle is access. Pick any app and see its sources.">
+<meta property="og:image" content="https://raw.githubusercontent.com/piku020505/composio-app-research/main/images/cover-2027.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="COMPOSIO with a wall socket as the last O and a banana as the plug">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#4c2662">
+<link rel="alternate" type="application/json" href="data.json"><link rel="alternate" type="text/plain" href="llms.txt">
+<link rel="preload" href="fonts/BebasNeue-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Bebas;src:url(fonts/BebasNeue-Regular.woff2);font-display:swap}
+@font-face{font-family:Poppins;src:url(fonts/Poppins-Medium.woff2);font-weight:500;font-display:swap}
+@font-face{font-family:Poppins;src:url(fonts/Poppins-SemiBold.woff2);font-weight:600;font-display:swap}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:500 17px/1.55 Poppins,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:3px}
+h2,h3,p{margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+img{max-width:100%;height:auto}
+:root{--vio:#4c2662;--deep:#331646;--lil:#e4d3ff;--ban:#ffd23c}
+body{background:var(--vio);color:#fff}
+:focus-visible{outline:3px solid var(--ban);outline-offset:3px;border-radius:8px}
+h2{font:400 clamp(48px,7.4vw,116px)/.94 Bebas,sans-serif;text-wrap:balance}
+p{max-width:58ch}
+.pad{padding:clamp(56px,8vw,116px) clamp(20px,6vw,90px)}
+.top{position:absolute;inset:0 0 auto;z-index:3;display:flex;gap:28px;padding:26px clamp(20px,6vw,90px);font-weight:600;color:var(--lil)}
+.hero{position:relative;height:50vw;max-height:100svh;min-height:44vw;overflow:hidden}
+.hero h1{margin:0;position:absolute;left:5.6vw;top:17.3vw;font:400 16.5vw/1 Bebas,sans-serif;z-index:1}
+.hero img{position:absolute;right:0;top:12.2vw;width:51.3vw}
+.hero p{position:absolute;left:clamp(20px,6vw,90px);bottom:4vw;color:var(--lil);font-weight:600;font-size:clamp(18px,2.4vw,36px);line-height:1.25;max-width:none}
+.wall{background:var(--deep)}
+.ask{display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,4vw,60px);align-items:center}
+.ask .n{font:400 clamp(130px,23vw,350px)/.8 Bebas,sans-serif;color:var(--ban);min-width:1.1em;padding-top:.08em}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chips button{border:3px solid var(--lil);background:none;border-radius:12px;padding:11px 18px;font-weight:600}.chips [aria-pressed=true]{background:var(--lil);color:var(--deep)}
+.key{display:flex;flex-wrap:wrap;gap:12px 32px;margin:44px 0 18px;font-weight:600;align-items:center}.key span{display:flex;gap:12px;align-items:center}.key .s{width:46px}
+.grid{display:grid;grid-template-columns:1fr minmax(300px,390px);gap:clamp(24px,3.4vw,54px);align-items:start}
+.rw{display:grid;grid-template-columns:150px 1fr 40px;gap:14px;align-items:center;margin-bottom:12px;font-weight:600;line-height:1.2}
+.rw>b{font:400 32px/1 Bebas,sans-serif;color:var(--ban);text-align:right}
+.rw>div{display:grid;grid-template-columns:repeat(10,1fr);gap:clamp(5px,.7vw,12px)}
+.s{position:relative;display:block;aspect-ratio:1;border:0;padding:0;border-radius:15%;background:linear-gradient(145deg,#fff,#dcd8e2);box-shadow:3px 5px 8px #0006;transition:opacity .25s,scale .2s}
+.s:before{content:"";position:absolute;inset:17%;border-radius:50%;background:radial-gradient(circle at 32% 50%,#332c3b 0 9%,transparent 10%),radial-gradient(circle at 68% 50%,#332c3b 0 9%,transparent 10%),#cfcad6;box-shadow:inset 2px 3px 5px #0005}
+.s.r:after{content:"";position:absolute;left:34%;top:20%;width:92%;height:66%;background:url(img/banana.webp) center/contain no-repeat;filter:drop-shadow(1px 3px 2px #0006);z-index:1}
+.s.b:after{content:"";position:absolute;left:-7%;right:-7%;top:38%;height:24%;background:repeating-linear-gradient(115deg,#1b1022 0 7px,#ff8f3a 7px 14px);rotate:-24deg}
+.s.off{opacity:.13}button.s:hover{scale:1.1;z-index:2}.s[aria-pressed=true]{outline:4px solid var(--ban);outline-offset:3px;z-index:2}
+.info{position:sticky;top:20px;background:#fff;color:var(--deep);border-radius:22px;padding:28px}
+.info h3{font:400 54px/.95 Bebas,sans-serif}.info dl{margin:18px 0;display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:15px}.info dd{margin:0;font-weight:600}.info .st{display:inline-block;background:var(--ban);border-radius:8px;padding:5px 12px;font-weight:600;margin:12px 0}
+.info .nt{font-size:15px;border-top:2px solid #e3dce9;padding-top:14px}.info a{font-weight:600;font-size:15px;margin-right:14px}
+.why{background:var(--ban);color:var(--deep)}
+.why ol{list-style:none;margin:36px 0 0;padding:0}.why li{display:grid;grid-template-columns:minmax(130px,.36fr) 1fr;gap:clamp(16px,3vw,44px);align-items:center;margin-bottom:10px;font-weight:600}
+.why i{display:flex;font-style:normal}.why i u{flex:none;width:clamp(16px,3.4vw,50px);height:clamp(28px,4.6vw,64px);margin-right:3px;background:var(--deep);border-radius:5px}
+.chk{background:#fff;color:var(--deep);display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,90px)}.chk h2{font-size:clamp(40px,5vw,76px);margin-bottom:.35em}.chk li{margin-bottom:.7em}.chk ul{padding-left:1.1em;margin:0}
+footer{padding:30px clamp(20px,6vw,90px);display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;font-weight:600}
+@media(max-width:1100px){.grid{grid-template-columns:1fr}.info{position:relative;top:0;order:-1}}
+@media(max-width:800px){
+.top{gap:18px;font-size:15px;white-space:nowrap}.hero{height:118vw;max-height:none}.hero h1{font-size:33vw;top:18vw;left:5vw}.hero img{width:104vw;max-width:none;right:-9vw;top:51vw}.hero p{bottom:5vw;right:40px}
+.hero h1{font-size:32.5vw}
+.ask,.chk{grid-template-columns:1fr}.rw{grid-template-columns:1fr auto;gap:8px 12px;margin-bottom:22px}.rw>div{grid-column:1/-1;order:3}
+.why li{grid-template-columns:1fr;gap:6px;margin-bottom:18px}.s.r:after{left:30%}.s{border-radius:8px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top"><span>Composio app research</span><a href="details.html">Full data</a><a href="https://github.com/piku020505/composio-app-research">Code</a></header>
+<main>
+<section class="hero"><h1 aria-label="Composio">COMPOSI</h1><img src="img/hero-plug.webp" width="1100" height="494" alt=""><p>Which of 100 apps can an AI agent plug into?</p></section>
+<section class="wall pad"><div class="ask"><div class="n" id="n" aria-live="polite"></div><div><h2 id="q"></h2><div class="chips" id="fl"></div><p style="margin-top:20px">The technology is rarely the problem. 99 of the 100 have a public API. Most of the rest are held up by a paid plan, a review or a sales call.</p></div></div>
+<div class="key"><span><i class="s r"></i>Works today</span><span><i class="s"></i>Works, with a hurdle</span><span><i class="s b"></i>Blocked</span></div>
+<div class="grid"><div id="wall"></div><aside class="info" id="info" aria-live="polite"></aside></div></section>
+<section class="why pad"><h2>What's in the way</h2><p style="margin-top:12px">Forty apps aren't ready. One block is one app.</p><ol id="why"></ol></section>
+<section class="chk pad"><div><h2>How I checked</h2><ul><li>Research agents read each vendor's own docs and saved a link for every answer.</li><li>The first pass left 24 apps unanswered. A set of checks flagged 29 records and all of them were researched again.</li><li>A second agent opened the docs for 20 random apps and checked 100 answers. 96 were right, 2 were wrong and 2 couldn't be confirmed.</li><li>I checked 12 of the hardest answers by hand and corrected 5.</li></ul></div>
+<div><h2>What this can't tell you</h2><ul><li>Docs and prices change. This was true in November 2026.</li><li>I read the docs. I didn't build all 100 connections.</li><li>80 apps have an official MCP server, but some only search the docs and don't reach your data.</li><li>Only 35 records are high confidence. Two are low, and they say why.</li></ul><p style="margin-top:1.1em"><a href="details.html">Open all 100 rows with sources</a></p></div></section>
+</main>
+<footer><span>Pravin Kumar Mahato. Take-home for Composio's AI Product Ops internship.</span><span><a href="data.csv">CSV</a> &nbsp; <a href="data.json">JSON</a></span></footer>
+<script>
+const D=/*DATA*/null,$=i=>document.getElementById(i),esc=s=>String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+const F=[["ready","Works today",r=>r.buildability=="ready"],["free","Free account",r=>r.access=="self-serve-free"],["mcp","Official MCP server",r=>r.existing_mcp=="official"],["oauth","OAuth2 sign-in",r=>r.auth_methods.some(a=>a=="OAuth2")]],on=new Set(["ready"]);
+const A={"self-serve-free":"Free account","self-serve-trial":"Free trial","paid-plan":"Paid plan","admin-approval":"Approval or review","partner-gated":"Partner or sales deal","no-public-api":"No public API"},M={official:"Official","community":"Community only","none-found":"None found"},S={ready:"Works today","ready-with-friction":"Works, with a hurdle",blocked:"Blocked"},cl={ready:"r",blocked:"b"};
+let cur=D.apps.find(a=>a.app=="Notion")||D.apps[0];const ok=r=>F.every(f=>!on.has(f[0])||f[2](r));
+$("fl").innerHTML=F.map(f=>`<button data-f="${f[0]}">${f[1]}</button>`).join("");
+const cats=[...new Set(D.apps.map(a=>a.category))];
+$("wall").innerHTML=cats.map(c=>`<div class="rw"><span>${esc(c)}</span><div>${D.apps.filter(a=>a.category==c).map(a=>`<button class="s ${cl[a.buildability]||""}" data-i="${a.id}" title="${esc(a.app)}" aria-label="${esc(a.app)}: ${S[a.buildability]}"></button>`).join("")}</div><b></b></div>`).join("");
+function draw(){const k=D.apps.filter(ok);$("n").textContent=k.length;const w=[];if(on.has("ready"))w.push("work today");if(on.has("free"))w.push("give you a free account");if(on.has("mcp"))w.push("have an official MCP server");if(on.has("oauth"))w.push("support OAuth2");
+ $("q").textContent=w.length?"apps "+(w.length>1?w.slice(0,-1).join(", ")+" and "+w.at(-1):w[0]):"apps on the wall";
+ document.querySelectorAll("#fl button").forEach(b=>b.setAttribute("aria-pressed",on.has(b.dataset.f)));
+ document.querySelectorAll("#wall .s").forEach(b=>{const r=D.apps.find(a=>a.id==b.dataset.i);b.classList.toggle("off",!ok(r));b.setAttribute("aria-pressed",r===cur)});
+ document.querySelectorAll(".rw").forEach((e,i)=>e.querySelector("b").textContent=k.filter(a=>a.category==cats[i]).length);
+ const r=cur,l=(u,t)=>/^https:\/\//.test(u||"")?`<a href="${esc(u)}" rel="noopener">${t}</a>`:"";
+ $("info").innerHTML=`<h3>${esc(r.app)}</h3><span class="st">${S[r.buildability]}</span><p>${esc(r.what_it_does)}</p><dl><dt>Getting in</dt><dd>${A[r.access]}</dd><dt>Sign-in</dt><dd>${esc(r.auth_methods.join(", "))}</dd><dt>MCP server</dt><dd>${M[r.existing_mcp]||esc(r.existing_mcp)}</dd><dt>Confidence</dt><dd>${esc(r.confidence)}</dd></dl><p class="nt">${esc(r.main_blocker&&r.main_blocker!="none"?r.main_blocker:r.access_notes)}</p><p style="margin-top:14px">${l(r.evidence.access,"Access docs")}${l(r.evidence.api,"API docs")}${l(r.mcp_url,"MCP")}</p>`}
+$("fl").onclick=e=>{const f=e.target.dataset.f;if(f){on.has(f)?on.delete(f):on.add(f);draw()}};
+$("wall").onclick=e=>{const b=e.target.closest(".s");if(b){cur=D.apps.find(a=>a.id==b.dataset.i);draw()}};
+const W={"Paid plan required":"Needs a paid plan","App review / approval":"Needs an app review","Partner / sales / customer-only gate":"Needs a partner or sales deal","No hosted API (CLI / self-host)":"No hosted API","Trial expires":"The trial runs out","Identity / KYC":"Needs an identity check","No public API":"No public API","Narrow / MCP-only surface":"Only a narrow MCP server"};
+$("why").innerHTML=Object.entries(D.blockers).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`<li><span>${W[k]||k}, ${n}</span><i>${"<u></u>".repeat(n)}</i></li>`).join("");
+draw();
+</script>
+</body>
+</html>

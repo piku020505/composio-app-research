@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Merge passes -> final dataset -> metrics -> single self-contained HTML page.
+"""Merge passes -> final dataset -> metrics -> HTML pages.
 
   research/pass1_snapshot/*.json first pass (10 parallel agents)
   research/pass2/*.json          gap-fill re-research of flagged records
@@ -7,7 +7,7 @@
   verification/human_rulings.json human rulings on auditor disputes
   verification/human_check.json  Loop 4 human spot-check (Pass 2 + edge cases)
 
-Outputs: site/index.html, site/data.json, site/data.csv, site/llms.txt
+Outputs: site/index.html, site/details.html, site/data.json, site/data.csv, site/llms.txt
 """
 import json, glob, os, csv, html, collections, datetime
 
@@ -120,7 +120,7 @@ def main():
     conf1 = collections.Counter(r.get("confidence") for r in p1.values())
 
     m = {
-        "generated": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+        "generated": researched_on(),
         "n": len(rows),
         "access": collections.Counter(r["access"] for r in rows),
         "build": collections.Counter(r["buildability"] for r in rows),
@@ -153,14 +153,24 @@ def main():
                        [ev.get("auth"), ev.get("access"), ev.get("api"), ev.get("mcp")])
     with open(P("verification/metrics.json"), "w", encoding="utf-8") as f:
         json.dump(m, f, indent=1, default=dict, ensure_ascii=False)
-    with open(P("site/index.html"), "w", encoding="utf-8") as f:
+    with open(P("site/details.html"), "w", encoding="utf-8") as f:
         f.write(render(rows, m))
+    with open(P("site/index.html"), "w", encoding="utf-8") as f:
+        f.write(home(rows, m))
     with open(P("site/llms.txt"), "w", encoding="utf-8") as f:
         f.write(llms(rows, m))
 
     print(json.dumps({k: m[k] for k in ("access", "build", "auth", "mcp", "blockers", "loop1_flagged", "unresolved_p1",
                                          "unresolved_final", "verdicts", "p1_sample_acc", "p1_est", "human_fixes")}, indent=1, default=dict))
     print("loop3 corrections:", corrections)
+
+
+def researched_on():
+    """Date of the published research. Rebuilding the pages keeps it, new research needs a fresh data.json."""
+    if os.path.exists(P("site/data.json")):
+        with open(P("site/data.json"), encoding="utf-8") as f:
+            return json.load(f)["meta"]["generated"]
+    return datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
 
 
 def normalize_blocker(r):
@@ -198,6 +208,16 @@ def pct(a, b):
 
 def plural(n, word):
     return f"{n} {word}" if n == 1 else f"{n} {word}s"
+
+
+def home(rows, m):
+    """Front page: every app as a wall socket. The template is agent/page_template.html."""
+    keep = ["id", "app", "category", "what_it_does", "auth_methods", "access", "access_notes", "existing_mcp",
+            "mcp_url", "buildability", "main_blocker", "confidence", "evidence"]
+    data = {"apps": [{k: r.get(k) for k in keep} for r in rows], "blockers": m["blockers"]}
+    js = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    with open(P("agent/page_template.html"), encoding="utf-8") as f:
+        return f.read().replace("/*DATA*/null", js)
 
 
 def render(rows, m):

@@ -33,7 +33,7 @@ RESEARCH_SPEC.md ──► research_agent.py ──► validate.py ──► res
 | Loop 2: gap-fill | Re-researches every flagged record from scratch. | — |
 | Loop 3: auditor | A separate skeptical agent checks 20 random Pass-1 apps (seed 2026) field by field against the docs, and wrong fields are corrected. | Reviewing disputed calls (`verification/human_rulings.json`) |
 | Loop 4: human spot-check | Manual verification of 12 targeted fields across Pass-2 gap-fills and edge cases against live vendor docs (`verification/human_check.json`). | Catching Pass-2 misses (FanBasis API/SDK, DealCloud/Gladly sales gates, Magento OAuth 1.0a, iPayX API key) |
-| `build.py` | Merges the passes, applies verified corrections, computes patterns and accuracy, and renders `site/index.html`. | — |
+| `build.py` | Merges the passes, applies verified corrections, computes patterns and accuracy, and renders `site/index.html` and `site/details.html`. | — |
 
 ## Run it
 
@@ -51,7 +51,7 @@ python3 agent/validate.py research/pass1 > verification/loop1_flags_raw.json
 python3 agent/research_agent.py --recheck research/pass1 --flags verification/loop1_flags_raw.json --out research/pass2
 
 # 4. build the page + data files
-python3 agent/build.py        # -> site/index.html, data.json, data.csv, llms.txt
+python3 agent/build.py        # -> site/index.html, details.html, data.json, data.csv, llms.txt
 ```
 
 `validate.py` and `build.py` need no network and no API key, so you can re-run them on the committed data:
@@ -73,5 +73,5 @@ python3 agent/build.py
 agent/          RESEARCH_SPEC.md, research_agent.py, validate.py, build.py
 research/       apps.tsv, pass1_snapshot/ (first pass), pass2/ (gap-fill)
 verification/   loop1_flags_raw.json, audit_sample.json, human_rulings.json, human_check.json, metrics.json
-site/           index.html (the deliverable), data.json, data.csv, llms.txt
+site/           index.html (summary page), details.html (every app and check), data.json, data.csv, llms.txt
 ```
