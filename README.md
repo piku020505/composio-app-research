@@ -1,5 +1,7 @@
 # 100 apps → agent toolkits: what's buildable today
 
+[![COMPOSIO with a wall socket as the last O and a banana as the plug](images/cover-2027.jpg)](https://piku020505.github.io/composio-app-research/)
+
 Composio AI Product Ops Intern take-home, by Pravin Kumar Mahato.
 
 **Live page:** https://piku020505.github.io/composio-app-research/
